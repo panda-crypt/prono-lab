@@ -129,10 +129,10 @@
 22 Nov 2026|20:00|Getafe|Atlético Madrid|0-3
 23 Nov 2026|20:00|Levante|Elche|1-1
 27 Nov 2026|20:00|Levante|Racing Santander|1-3
-28 Nov 2026|13:00|Real Betis|Rayo Vallecano|0-0
-28 Nov 2026|15:15|Málaga|Athletic Club|
-28 Nov 2026|17:30|Elche|Atlético Madrid|
-28 Nov 2026|20:00|Real Madrid|Deportivo Alavés|
+28 Nov 2026|13:00|Real Betis|Rayo Vallecano|0-1
+28 Nov 2026|15:15|Málaga|Athletic Club|3-4
+28 Nov 2026|17:30|Elche|Atlético Madrid|2-3
+28 Nov 2026|20:00|Real Madrid|Deportivo Alavés|1-2
 29 Nov 2026|13:00|Valencia|Osasuna|
 29 Nov 2026|15:15|Deportivo La Coruña|FC Barcelona|
 29 Nov 2026|17:30|Celta de Vigo|Villarreal|

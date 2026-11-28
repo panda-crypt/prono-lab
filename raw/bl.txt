@@ -89,11 +89,11 @@
 22 Nov 2026|14:30|FC Augsburg|FSV Mainz 05|3-1
 22 Nov 2026|16:30|Werder Bremen|Hamburger SV|4-0
 27 Nov 2026|19:30|Werder Bremen|Borussia Mönchengladbach|3-3
-28 Nov 2026|14:30|FC Köln|Elversberg|
-28 Nov 2026|14:30|FSV Mainz 05|FC Union Berlin|
-28 Nov 2026|14:30|Hamburger SV|FC Bayern München|
-28 Nov 2026|14:30|Paderborn|Schalke 04|
-28 Nov 2026|17:30|VfB Stuttgart|Eintracht Frankfurt|
+28 Nov 2026|14:30|FC Köln|Elversberg|5-0
+28 Nov 2026|14:30|FSV Mainz 05|FC Union Berlin|2-1
+28 Nov 2026|14:30|Hamburger SV|FC Bayern München|0-0
+28 Nov 2026|14:30|Paderborn|Schalke 04|8-1
+28 Nov 2026|17:30|VfB Stuttgart|Eintracht Frankfurt|2-2
 29 Nov 2026|14:30|SC Freiburg|RB Leipzig|
 29 Nov 2026|16:30|TSG Hoffenheim|FC Augsburg|
 29 Nov 2026|18:30|Borussia Dortmund|Bayer 04 Leverkusen|
