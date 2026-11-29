@@ -133,7 +133,7 @@
 28 Nov 2026|15:15|Málaga|Athletic Club|3-4
 28 Nov 2026|17:30|Elche|Atlético Madrid|2-3
 28 Nov 2026|20:00|Real Madrid|Deportivo Alavés|1-2
-29 Nov 2026|13:00|Valencia|Osasuna|
+29 Nov 2026|13:00|Valencia|Osasuna|0-0
 29 Nov 2026|15:15|Deportivo La Coruña|FC Barcelona|
 29 Nov 2026|17:30|Celta de Vigo|Villarreal|
 29 Nov 2026|20:00|Real Sociedad|Sevilla|

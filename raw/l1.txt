@@ -103,7 +103,7 @@
 28 Nov 2026|19:45|Le Mans|LOSC Lille|2-1
 28 Nov 2026|19:45|Nice|Troyes|4-1
 28 Nov 2026|19:45|Paris Saint Germain|Lorient|2-0
-29 Nov 2026|14:00|Auxerre|Olympique Marseille|
+29 Nov 2026|14:00|Auxerre|Olympique Marseille|0-1
 29 Nov 2026|16:15|Toulouse|Rennes|
 29 Nov 2026|19:45|Olympique Lyonnais|Monaco|
 4 Dec 2026|19:45|Toulouse|Paris Saint Germain|
