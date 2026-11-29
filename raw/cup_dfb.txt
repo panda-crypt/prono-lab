@@ -12,3 +12,11 @@
 28 Oct 2026|20:45|Hannover|Kaiserslautern|0-2
 28 Oct 2026|20:45|Bayer 04 Leverkusen|Nurnberg|5-2
 28 Oct 2026|20:45|FC Bayern München|Magdeburg|6-1
+1 Dec 2026|18:00|VfB Stuttgart|Dresden|
+1 Dec 2026|18:00|Holstein Kiel|FC Köln|
+1 Dec 2026|20:45|Borussia Mönchengladbach|Darmstadt|
+1 Dec 2026|20:45|FC Bayern München|Hertha|
+2 Dec 2026|18:00|Kaiserslautern|SC Freiburg|
+2 Dec 2026|18:00|Bayer 04 Leverkusen|RB Leipzig|
+2 Dec 2026|20:45|Bochum|FC Augsburg|
+2 Dec 2026|20:45|Eintracht Frankfurt|Borussia Dortmund|

@@ -39,6 +39,8 @@ ODDS = {
     },
 }
 SOURCES = [
+    ["dfb.de — Coupe d'Allemagne, horaires des 8es de finale (1-2/12, article du 4/11 ; recoupé sur bundesliga.com)", "https://www.dfb.de/news/drei-achtelfinalspiele-live-im-free-tv"],
+    ["inter.it — Coppa Italia, dates et horaires des 8es de finale (recoupé sur juventus.com)", "https://www.inter.it/it/notizie/tabellone-coppa-italia-2026-2027"],
     ["dfb.de — Coupe d'Allemagne, horaires du 2e tour", "https://www.dfb.de/news/das-sind-die-zeitgenauen-ansetzungen-der-zweiten-pokalrunde"],
     ["dave.sport — Coupe de la Ligue anglaise, 4e tour", "https://dave.sport/news/carabao-cup-fixtures-tv/"],
     ["OLBG — cotes bet365 du 4e tour de la Coupe de la Ligue anglaise (relevé du 27/10)", "https://www.olbg.com/news/carabao-cup-fourth-round-odds-betting-sites-can-barely-separate-liverpool-and-chelsea-carabao-cup-fourth-round"],
