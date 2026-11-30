@@ -20,25 +20,27 @@ CUPS = {
 }
 # Cotes relevées à la main (facultatif) : {"dfb": {("Domicile","Extérieur"): {"1x2": ("Bookmaker", [c1, cN, c2])}}}
 # ODDS_AT : date du relevé (AAAA-MM-JJ). Effacer les cotes des matchs joués.
-ODDS_AT = "2026-10-27"
+ODDS_AT = "2026-11-30"
 ODDS = {
-    "efl": {   # bet365, d'après olbg.com (article du 4e tour)
-        ("Bradford", "Peterboro"): {"1x2": ("bet365", [1.67, 3.75, 5.00])},
-        ("Fleetwood Town", "Arsenal"): {"1x2": ("bet365", [17.0, 12.0, 1.08])},
-        ("Manchester City", "Brighton & Hove Albion"): {"1x2": ("bet365", [1.62, 4.33, 4.75])},
-        ("AFC Bournemouth", "Aston Villa"): {"1x2": ("bet365", [2.25, 3.50, 3.00])},
-        ("Fulham", "Crystal Palace"): {"1x2": ("bet365", [1.83, 3.75, 4.00])},
-        ("Sunderland", "Brentford"): {"1x2": ("bet365", [3.60, 3.60, 1.95])},
-        ("Liverpool", "Chelsea"): {"1x2": ("bet365", [2.45, 3.80, 2.55])},
-        ("Everton", "Newcastle United"): {"1x2": ("bet365", [2.25, 3.50, 3.00])},
+    "dfb": {   # oddsportal.com, page de la Coupe d'Allemagne (relevé du 30/11, bookmaker non affiché) ; Stuttgart-Dresde : wettfreunde.net (bet365)
+        ("VfB Stuttgart", "Dresden"): {"1x2": ("bet365", [1.25, 5.75, 9.00])},
+        ("Holstein Kiel", "FC Köln"): {"1x2": ("oddsportal", [3.90, 4.00, 1.82])},
+        ("Borussia Mönchengladbach", "Darmstadt"): {"1x2": ("oddsportal", [1.46, 5.00, 6.25])},
+        ("FC Bayern München", "Hertha"): {"1x2": ("oddsportal", [1.32, 7.00, 7.50])},
+        ("Kaiserslautern", "SC Freiburg"): {"1x2": ("oddsportal", [5.00, 4.33, 1.60])},
+        ("Bayer 04 Leverkusen", "RB Leipzig"): {"1x2": ("oddsportal", [1.98, 4.10, 3.50])},
+        ("Bochum", "FC Augsburg"): {"1x2": ("oddsportal", [3.25, 3.75, 2.15])},
+        ("Eintracht Frankfurt", "Borussia Dortmund"): {"1x2": ("oddsportal", [3.50, 4.00, 1.95])},
     },
-    "dfb": {
-        ("FC Bayern München", "Magdeburg"): {"1x2": ("bet365", [1.04, 15.0, 26.0])},                 # wettfreunde.net
-        ("Borussia Dortmund", "Werder Bremen"): {"1x2": ("meilleure cote", [1.42, 5.25, 7.60])},     # wettbasis.com
-        ("Borussia Mönchengladbach", "Karlsruhe"): {"1x2": ("meilleure cote", [1.40, 5.75, 8.50])},  # wettbasis.com
+    "cit": {   # oddsportal.com, page de la Coppa Italia (relevé du 30/11)
+        ("Inter", "Genoa"): {"1x2": ("oddsportal", [1.24, 6.50, 11.50])},
+        ("Como", "Cremonese"): {"1x2": ("oddsportal", [1.20, 7.00, 12.00])},
+        ("Juventus", "Sassuolo"): {"1x2": ("oddsportal", [1.30, 5.50, 10.00])},
     },
 }
 SOURCES = [
+    ["rfef.es — Copa del Rey, jours et horaires du 2e tour (communiqué du 23/11)", "https://rfef.es/es/noticias/establecidos-los-dias-horarios-y-canales-nacionales-de-la-segunda-eliminatoria-de-copa"],
+    ["oddsportal — cotes 1N2 des 8es de Coupe d'Allemagne et de Coppa Italia (relevé du 30/11)", "https://www.oddsportal.com/football/germany/dfb-pokal/"],
     ["dfb.de — Coupe d'Allemagne, horaires des 8es de finale (1-2/12, article du 4/11 ; recoupé sur bundesliga.com)", "https://www.dfb.de/news/drei-achtelfinalspiele-live-im-free-tv"],
     ["inter.it — Coppa Italia, dates et horaires des 8es de finale (recoupé sur juventus.com)", "https://www.inter.it/it/notizie/tabellone-coppa-italia-2026-2027"],
     ["dfb.de — Coupe d'Allemagne, horaires du 2e tour", "https://www.dfb.de/news/das-sind-die-zeitgenauen-ansetzungen-der-zweiten-pokalrunde"],
