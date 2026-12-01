@@ -126,8 +126,8 @@
 29 Nov 2026|14:00|Sassuolo|Napoli|0-0
 29 Nov 2026|17:00|Roma|Monza|4-0
 29 Nov 2026|19:45|Como|Juventus|3-0
-30 Nov 2026|17:30|Lecce|Atalanta|
-30 Nov 2026|19:45|Cagliari|AC Milan|
+30 Nov 2026|17:30|Lecce|Atalanta|1-2
+30 Nov 2026|19:45|Cagliari|AC Milan|0-1
 4 Dec 2026|19:45|Bologna|Roma|
 5 Dec 2026|14:00|Monza|Como|
 5 Dec 2026|17:00|Frosinone|Inter|
@@ -140,3 +140,5 @@
 7 Dec 2026|19:45|Fiorentina|Cagliari|
 11 Dec 2026|19:45|Udinese|Frosinone|
 12 Dec 2026|14:00|Cagliari|Venezia|
+12 Dec 2026|17:00|Lecce|Sassuolo|
+12 Dec 2026|19:45|Como|Bologna|

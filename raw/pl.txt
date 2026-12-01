@@ -141,3 +141,4 @@
 12 Dec 2026|15:00|Fulham|Brentford|
 12 Dec 2026|15:00|Ipswich Town|Newcastle United|
 12 Dec 2026|15:00|Liverpool|Leeds United|
+12 Dec 2026|17:30|Manchester City|Chelsea|

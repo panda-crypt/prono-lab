@@ -137,7 +137,7 @@
 29 Nov 2026|15:15|Deportivo La Coruña|FC Barcelona|1-5
 29 Nov 2026|17:30|Celta de Vigo|Villarreal|1-2
 29 Nov 2026|20:00|Real Sociedad|Sevilla|2-4
-30 Nov 2026|20:00|Espanyol|Getafe|
+30 Nov 2026|20:00|Espanyol|Getafe|0-0
 2 Dec 2026|18:00|Real Sociedad|Real Madrid|
 2 Dec 2026|20:30|FC Barcelona|Atlético Madrid|
 4 Dec 2026|20:00|Deportivo Alavés|Espanyol|
@@ -153,3 +153,5 @@
 11 Dec 2026|20:00|Elche|Sevilla|
 12 Dec 2026|13:00|Levante|Deportivo Alavés|
 12 Dec 2026|15:15|Villarreal|Rayo Vallecano|
+12 Dec 2026|17:30|Málaga|FC Barcelona|
+12 Dec 2026|20:00|Real Betis|Racing Santander|
