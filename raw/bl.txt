@@ -112,3 +112,6 @@
 12 Dec 2026|14:30|Paderborn|Elversberg|
 12 Dec 2026|14:30|VfB Stuttgart|FC Union Berlin|
 12 Dec 2026|17:30|Borussia Mönchengladbach|Eintracht Frankfurt|
+13 Dec 2026|14:30|FSV Mainz 05|SC Freiburg|
+13 Dec 2026|16:30|TSG Hoffenheim|FC Bayern München|
+13 Dec 2026|18:30|Werder Bremen|Bayer 04 Leverkusen|

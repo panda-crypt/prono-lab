@@ -121,3 +121,6 @@
 12 Dec 2026|19:45|Brest|Troyes|
 12 Dec 2026|19:45|Le Havre|Le Mans|
 12 Dec 2026|19:45|Nice|Lens|
+13 Dec 2026|14:00|Lorient|LOSC Lille|
+13 Dec 2026|16:15|Rennes|Monaco|
+13 Dec 2026|19:45|Olympique Lyonnais|Olympique Marseille|

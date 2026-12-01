@@ -155,3 +155,7 @@
 12 Dec 2026|15:15|Villarreal|Rayo Vallecano|
 12 Dec 2026|17:30|Málaga|FC Barcelona|
 12 Dec 2026|20:00|Real Betis|Racing Santander|
+13 Dec 2026|13:00|Atlético Madrid|Valencia|
+13 Dec 2026|15:15|Deportivo La Coruña|Athletic Club|
+13 Dec 2026|17:30|Real Sociedad|Getafe|
+13 Dec 2026|20:00|Real Madrid|Osasuna|

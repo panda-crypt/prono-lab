@@ -118,7 +118,7 @@
 29 Nov 2026|14:05|Fulham|AFC Bournemouth|1-2
 29 Nov 2026|14:05|Sunderland|Tottenham Hotspur|0-2
 29 Nov 2026|16:30|Arsenal|Manchester City|2-2
-1 Dec 2026|20:00|Coventry City|Ipswich Town|
+1 Dec 2026|20:00|Coventry City|Ipswich Town|2-0
 2 Dec 2026|19:30|Chelsea|Crystal Palace|
 2 Dec 2026|19:30|Hull City|Nottingham Forest|
 2 Dec 2026|19:30|Liverpool|Sunderland|
@@ -142,3 +142,8 @@
 12 Dec 2026|15:00|Ipswich Town|Newcastle United|
 12 Dec 2026|15:00|Liverpool|Leeds United|
 12 Dec 2026|17:30|Manchester City|Chelsea|
+13 Dec 2026|14:00|Arsenal|AFC Bournemouth|
+13 Dec 2026|14:00|Brighton & Hove Albion|Everton|
+13 Dec 2026|14:00|Sunderland|Nottingham Forest|
+13 Dec 2026|16:30|Coventry City|Aston Villa|
+13 Dec 2026|19:00|Crystal Palace|Manchester United|
