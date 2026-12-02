@@ -29,14 +29,10 @@ CONTEXT = {
  },
  "bl": {},
  "dfb": {
-    ('FC Bayern München', 'Hertha'): {"lvl": 'alerte', "why": 'Bayern : Kane, Musiala et Neuer absents, Laimer et Olise incertains, Urbig dans les buts', "src": 'https://www.buli-tipphilfe.de/sportwetten-tipps/bayern-hertha-wett-tipp-prognose-dfb-pokal-2026-27'},
     ('Eintracht Frankfurt', 'Borussia Dortmund'): {"lvl": 'info', "why": 'Dortmund : Can, Inácio et Lerma absents, Guirassy incertain ; Francfort : Uzun incertain', "src": 'https://tipsterio.de/sportwetten-tipps/eintracht-frankfurt-vs-borussia-dortmund-wett-tipp-prognose-02-12-2026'},
     ('Bayer 04 Leverkusen', 'RB Leipzig'): {"lvl": 'info', "why": 'Gardiens de coupe attendus (Blaswich à Leverkusen) ; Leipzig sans Lukeba ni Ouédraogo', "src": 'https://tipsterio.de/sportwetten-tipps/bayer-leverkusen-vs-rb-leipzig-wett-tipp-prognose-02-12-2026'},
-    ('Borussia Mönchengladbach', 'Darmstadt'): {"lvl": 'info', "why": 'Gladbach : Sander suspendu, Kleindienst pas prêt à débuter, changement de gardien attendu', "src": 'https://www.gladbachtotal.de/gladbach-vs-darmstadt-aufstellung-wer-darf-im-dfb-pokal-von-beginn-an-ran/'},
-    ('Holstein Kiel', 'FC Köln'): {"lvl": 'info', "why": 'Köln : Dallinga, Skhiri et 4 autres absents, gardien Schwäbe incertain', "src": 'https://tipsterio.de/sportwetten-tipps/holstein-kiel-vs-1-fc-koeln-wett-tipp-prognose-01-12-2026'},
  },
  "cit": {
-    ('Inter', 'Genoa'): {"lvl": 'info', "why": 'Inter : large turnover annoncé par la presse (non confirmé par Chivu) ; Bastoni, Çalhanoğlu et Bonny absents', "src": 'https://www.linterista.it/probabili-formazioni/coppa-italia-difesa-esperienza-stones-chance-giovani-204841'},
     ('Juventus', 'Sassuolo'): {"lvl": 'info', "why": 'Juve : K. Thuram et Locatelli absents, Yıldız incertain', "src": 'https://pensebet.com/pronostic-juventus-sassuolo-coppa-italia-29-11-2026/'},
  },
  "ucl": {}, "uel": {}, "uecl": {},
