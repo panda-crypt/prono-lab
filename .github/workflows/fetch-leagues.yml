@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [".github/workflows/fetch-leagues.yml", "fetch_espn.py", "fetch_statz.py"]
+    paths: [".github/workflows/fetch-leagues.yml", "fetch_espn.py", "fetch_statz.py", "fetch_odds.py"]
 
 permissions:
   contents: write
@@ -26,7 +26,7 @@ jobs:
       - name: Télécharger
         run: |
           mkdir -p fd
-          LEAGUES="E1 E2 E3 SC0 SC1 D2 I2 SP2 F2 N1 B1 P1 T1 G1"
+          LEAGUES="E1 E2 E3 SC0 SC1 D2 I2 SP2 F2 N1 B1 P1 T1 G1 E0 F1 SP1 I1 D1"   # E0…D1 : corners, cartons et tirs des 5 grands championnats
           ok=0
           for l in $LEAGUES; do
             for s in 2627 2526; do
@@ -41,6 +41,10 @@ jobs:
         run: python3 fetch_statz.py || echo "::warning::statz.ai indisponible (fichiers précédents conservés)"
       - name: Compétitions féminines (ESPN)
         run: python3 fetch_espn.py || echo "::warning::ESPN indisponible (fichiers précédents conservés)"
+      - name: Cotes communes (The Odds API, clé du propriétaire dans les secrets du dépôt)
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+        run: python3 fetch_odds.py || echo "::warning::relevé des cotes impossible (relevé précédent conservé)"
       - name: Reconstruire les données et publier
         run: |
           git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"

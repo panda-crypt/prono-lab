@@ -355,6 +355,11 @@ table{border-collapse:collapse;width:100%}
               <div class="mxcap"><span>↓ buts domicile</span><span>buts extérieur →</span></div>
             </div>
           </div>
+          <div class="panel" id="aStatsBox" hidden>
+            <p class="label">Corners, cartons et tirs</p>
+            <p class="hint" id="aStatsHint" style="margin:0 0 8px"></p>
+            <table class="mk"><thead><tr><th>Pari</th><th class="r">Proba</th><th class="r">Cote juste</th></tr></thead><tbody id="aStats"></tbody></table>
+          </div>
           <div class="panel">
             <p class="label">Face-à-face</p>
             <table class="cmp"><tbody id="aCmp"></tbody></table>
@@ -483,6 +488,12 @@ table{border-collapse:collapse;width:100%}
           <p class="label">Annoncé ou observé, par marché</p>
           <table class="mk"><thead><tr><th>Marché</th><th class="r">Annoncé</th><th class="r">Observé</th><th class="r"></th></tr></thead><tbody id="fMarkets"></tbody></table>
           <p class="hint" style="margin-top:8px">« Dans la marge » : l'écart est inférieur à ce que le hasard produit sur ce nombre de matchs (deux écarts-types).</p>
+        </div>
+        <div class="panel" id="fStatsBox" hidden>
+          <p class="label">Corners, cartons et tirs : test sur 3 saisons</p>
+          <p class="hint" id="fStatsHint" style="margin:0 0 8px"></p>
+          <table class="mk"><thead><tr><th>Pari</th><th class="r">Annoncé</th><th class="r">Observé</th><th class="r">Gain sur la moyenne</th></tr></thead><tbody id="fStats"></tbody></table>
+          <p class="hint" style="margin-top:8px">« Gain sur la moyenne » : de combien le score Brier du modèle fait mieux que la simple moyenne du championnat (0 % : pas mieux). Aucune cote de corners ni de cartons n'existe dans les données : la rentabilité de ces paris n'a pas pu être testée.</p>
         </div>
         <div class="panel">
           <p class="label">Ce que ce test ne dit pas</p>
@@ -1212,6 +1223,41 @@ function teamCands(L, name){
 const isoUtc = ms => new Date(ms).toISOString().replace(/\.\d{3}Z$/, "Z");
 const parisOfIso = iso => parisStr(Date.parse(iso));
 function powerFair(o){ return marketProbs(o); }
+/* Transforme les matchs renvoyés par The Odds API (relevé du téléphone ou relevé commun publié dans data.json) en cotes par match. */
+function liveEntries(lg, evs, at){
+  const L = DATA.leagues[lg], data = {}, missed = []; let matched = 0;
+  if (!L) return { data, matched, missed };
+  const fixtures = L.matches.filter(m => !m.s);
+  evs.forEach(ev => {
+    const hc = teamCands(L, ev.home_team), ac = teamCands(L, ev.away_team), t = parisOfIso(ev.commence_time);
+    // 1) les deux équipes reconnues, à ±36 h ; 2) sinon, une seule reconnue et un match de cette équipe à ±3 h (une équipe ne joue qu'un match à la fois)
+    const near = h => fixtures.filter(f => Math.abs(pDate(f.d) - pDate(t)) <= h*36e5);
+    const m = near(36).find(f => hc.includes(f.h) && ac.includes(f.a))
+           || (c => c.length === 1 ? c[0] : null)(near(3).filter(f => hc.includes(f.h) || ac.includes(f.a)));
+    if (!m){ missed.push(`${ev.home_team} – ${ev.away_team} (${(ev.commence_time || "").slice(0,10).split("-").reverse().join("/")})`); return; }
+    const books = [];
+    (ev.bookmakers || []).forEach(b => {
+      const mk = (b.markets || []).find(x => x.key === "h2h"); if (!mk) return;
+      const price = n => { const o = mk.outcomes.find(x => x.name === n); return o ? +o.price : 0; };
+      const o = [price(ev.home_team), price("Draw"), price(ev.away_team)];
+      if (o.every(x => x > 1)) books.push({ key: b.key, title: b.title, o });
+    });
+    if (!books.length) return;
+    const sharp = books.find(b => b.key === SHARP_BOOK);
+    let fair, src;
+    if (sharp){ fair = powerFair(sharp.o); src = "Pinnacle"; }
+    else {
+      const soft = books.filter(b => !EXCHANGES.test(b.key));
+      if (soft.length < 4) return;                                // trop peu d'avis pour une référence fiable
+      const ps = soft.map(b => powerFair(b.o)); fair = [0,1,2].map(i => ps.reduce((a,p)=>a+p[i],0)/ps.length); src = `moyenne de ${soft.length} bookmakers`;
+    }
+    // cotes des bookmakers agréés en France uniquement (unibet_fr, winamax_fr…) : les autres ne sont pas jouables
+    const fr = {}; books.forEach(b => { if (FR_KEY[b.key]) fr[FR_KEY[b.key]] = b.o; });
+    data[`${lg}|${m.h}|${m.a}`] = { fair, src, n: books.length, t, fr, at };
+    matched++;
+  });
+  return { data, matched, missed };
+}
 async function refreshLive(manual){
   const key = liveKey();
   if (!key){ if (manual) toast("Saisissez d'abord votre clé The Odds API dans Mes paris."); return; }
@@ -1236,35 +1282,8 @@ async function refreshLive(manual){
       if (r.status !== 200){ err = r.status ? `Erreur du service de cotes (${r.status}).` : "Pas de connexion au service de cotes."; break; }
       let evs = []; try { evs = JSON.parse(r.body); } catch { continue; }
       done.add(lg);
-      const fixtures = L.matches.filter(m => !m.s);
-      evs.forEach(ev => {
-        const hc = teamCands(L, ev.home_team), ac = teamCands(L, ev.away_team), t = parisOfIso(ev.commence_time);
-        // 1) les deux équipes reconnues, à ±36 h ; 2) sinon, une seule reconnue et un match de cette équipe à ±3 h (une équipe ne joue qu'un match à la fois)
-        const near = h => fixtures.filter(f => Math.abs(pDate(f.d) - pDate(t)) <= h*36e5);
-        const m = near(36).find(f => hc.includes(f.h) && ac.includes(f.a))
-               || (c => c.length === 1 ? c[0] : null)(near(3).filter(f => hc.includes(f.h) || ac.includes(f.a)));
-        if (!m){ unmatched++; missed.push(`${ev.home_team} – ${ev.away_team} (${(ev.commence_time || "").slice(0,10).split("-").reverse().join("/")})`); return; }
-        const books = [];
-        (ev.bookmakers || []).forEach(b => {
-          const mk = (b.markets || []).find(x => x.key === "h2h"); if (!mk) return;
-          const price = n => { const o = mk.outcomes.find(x => x.name === n); return o ? +o.price : 0; };
-          const o = [price(ev.home_team), price("Draw"), price(ev.away_team)];
-          if (o.every(x => x > 1)) books.push({ key: b.key, title: b.title, o });
-        });
-        if (!books.length) return;
-        const sharp = books.find(b => b.key === SHARP_BOOK);
-        let fair, src;
-        if (sharp){ fair = powerFair(sharp.o); src = "Pinnacle"; }
-        else {
-          const soft = books.filter(b => !EXCHANGES.test(b.key));
-          if (soft.length < 4) return;                                // trop peu d'avis pour une référence fiable
-          const ps = soft.map(b => powerFair(b.o)); fair = [0,1,2].map(i => ps.reduce((a,p)=>a+p[i],0)/ps.length); src = `moyenne de ${soft.length} bookmakers`;
-        }
-        // cotes des bookmakers agréés en France uniquement (unibet_fr, winamax_fr…) : les autres ne sont pas jouables
-        const fr = {}; books.forEach(b => { if (FR_KEY[b.key]) fr[FR_KEY[b.key]] = b.o; });
-        data[`${lg}|${m.h}|${m.a}`] = { fair, src, n: books.length, t, fr, at: nowStr() };
-        matched++;
-      });
+      const res = liveEntries(lg, evs, nowStr());
+      Object.assign(data, res.data); matched += res.matched; unmatched += res.missed.length; missed.push(...res.missed);
     }
   } catch (e) { err = "La récupération des cotes a échoué."; }
   // on garde les relevés des compétitions non interrogées (chacun avec sa propre heure de relevé)
@@ -1277,11 +1296,25 @@ async function refreshLive(manual){
   applyLive(); trackLive(); render();
   toast(err ? err : `Cotes en direct : ${matched} matchs · ${remaining != null ? remaining + " crédits restants" : ""}`);
 }
+/* Relevé commun : la tâche GitHub interroge The Odds API (clé du propriétaire, secret du dépôt) et publie les réponses dans
+   data.json (oddsFeed). Toutes les applications, publique comprise, lisent alors les mêmes cotes, donc proposent les mêmes tickets.
+   Un relevé fait depuis le téléphone (clé personnelle) ne remplace le relevé commun que s'il est plus récent. */
+let FEED_CACHE = null;
+function feedEntries(){
+  const F = DATA.oddsFeed; if (!F || !F.at || !F.leagues) return {};
+  if (FEED_CACHE && FEED_CACHE.src === F) return FEED_CACHE.data;
+  const data = {};
+  Object.entries(F.leagues).forEach(([lg, evs]) => { try { Object.assign(data, liveEntries(lg, evs || [], F.at).data); } catch (e) {} });
+  FEED_CACHE = { src: F, data };
+  return data;
+}
 function applyLive(){
-  const st = liveState(); if (!st.at || !st.data) return;
+  const st = liveState(), all = Object.assign({}, feedEntries());
+  if (st.at && st.data) Object.entries(st.data).forEach(([k, v]) => { const at = v.at || st.at, c = all[k]; if (!c || at > c.at) all[k] = Object.assign({}, v, { at }); });
+  if (!Object.keys(all).length) return;
   const mine = myBooks();
-  Object.entries(st.data).forEach(([k, v]) => {
-    const at = v.at || st.at; if (hoursSince(at) > 48) return;
+  Object.entries(all).forEach(([k, v]) => {
+    const at = v.at; if (hoursSince(at) > 48) return;
     const [lg, h, a] = k.split("|"), L = DATA.leagues[lg]; if (!L) return;
     const m = L.matches.find(x => !x.s && x.h === h && x.a === a); if (!m) return;
     // l'horaire du fournisseur de cotes est plus fiable que celui du calendrier (heure non précisée, changement de dernière minute)
@@ -1418,7 +1451,9 @@ async function refreshScores(manual){
 }
 function liveStatus(){
   const st = liveState(), k = liveKey();
-  if (!k) return PUB ? "Cotes : relevé inclus dans les données, mis à jour plusieurs fois par semaine." : "Cotes en direct désactivées : ajoutez votre clé The Odds API dans Mes paris.";
+  const F = DATA.oddsFeed, fh = F && F.at ? hoursSince(F.at) : null;
+  const feed = fh != null && fh <= 48 ? `Cotes de référence communes relevées il y a ${fh < 1 ? Math.max(1, Math.round(fh*60)) + " min" : Math.round(fh) + " h"} (identiques pour toutes les applications)` : "";
+  if (!k) return feed ? feed + "." : PUB ? "Cotes : relevé inclus dans les données, mis à jour plusieurs fois par semaine." : "Cotes en direct désactivées : ajoutez votre clé The Odds API dans Mes paris.";
   if (!st.at) return "Cotes en direct prêtes : touchez « Actualiser les cotes ».";
   const h = hoursSince(st.at), ago = h < 1 ? `${Math.max(1, Math.round(h*60))} min` : `${Math.round(h)} h`;
   return `Cotes en direct actualisées il y a ${ago}${st.matched ? ` · ${st.matched} matchs` : ""}${st.remaining != null ? ` · ${st.remaining} crédits restants ce mois-ci` : ""}${st.remaining != null && st.remaining < LIVE_RESERVE ? " (peu de crédits : actualisation automatique suspendue, actualisez juste avant de parier)" : ""}${st.msg ? " · " + st.msg : ""}`;
@@ -1695,6 +1730,7 @@ function renderMatchs(){
         <div class="mteams"><div class="t${H.name.length>9?" long":""}">${star(m.h)}${esc(H.name)}</div><div class="xg">${lv ? `<strong style="font-size:20px">${lv.s[0]} – ${lv.s[1]}</strong>` : `${fx(r.lh,1)} – ${fx(r.la,1)}`}</div><div class="t a${A.name.length>9?" long":""}">${esc(A.name)}${star(m.a)}</div></div>
         <div class="minibar"><i class="h" style="width:${q.pH*100}%"></i><i class="d" style="width:${q.pD*100}%"></i><i class="a" style="width:${q.pA*100}%"></i></div>
         <div class="mprobs num"><span>${pct(q.pH)}</span><span>${pct(q.pD)}</span><span>${pct(q.pA)}</span></div>
+        ${(st => st ? `<p class="hint num" style="margin:0">Attendus : ${["c","k","t"].filter(k => st[k]).map(k => `${{c:"corners",k:"cartons",t:"tirs cadrés"}[k]} ${fx(st[k].h + st[k].a,1)}`).join(" · ")}</p>` : "")(m.s || playing ? null : statPredict(lg, m.h, m.a))}
         ${lp ? `<p class="hint" style="margin:0;color:var(--fg)"><strong>En direct (${clk.lab}) :</strong> ${lv.s[0] === lv.s[1] ? "match nul pour l'instant" : `${esc(lv.s[0] > lv.s[1] ? H.name : A.name)} mène`} · encore au moins un but : <strong>${pct(lp.more)}</strong> · score final le plus probable : <strong>${lp.top[0]}-${lp.top[1]}</strong> (${pct(lp.top[2])}). Le pronostic d'avant-match reste affiché ci-dessous.</p>` : ""}
         <div class="mfoot"><span class="pickline"><span class="hint" style="font-weight:400">Pari mis en avant :</span> ${esc(MARKETS[tp.k].label(H.name, A.name))} <span class="num">${pct(tp.p)}</span>${sf ? "" : ` <span class="tag ${tp.p >= 0.7 ? "warn" : "bad"}">${tp.p >= 0.7 ? "probable" : "incertain"}</span>`}</span>${best ? "" : val}</div>
         ${sf ? `<p class="hint" style="margin:0;color:var(--fg)"><strong>Pourquoi en vert ?</strong> ${sf.k === "1" || sf.k === "2" ? "Victoire assez probable pour passer avant les paris plus sûrs mais moins payés : environ" : "De tous les paris de ce match (résultat, double chance, buts, les deux marquent), c'est celui qui a le plus de chances : environ"} <strong>${Math.round(sf.p*10)} fois sur 10</strong>. Modèle ${pct(sf.pc)}${sf.pk != null ? `, cotes ${pct(sf.pk)}` : " (pas de cote pour ce pari : avis du modèle seul, corrigé de ses erreurs passées)"}.${sf.season && sf.season.n >= 10 ? ` Cette saison, ce pari mis en avant a réussi <strong>${sf.season.hit} fois sur ${sf.season.n}</strong> (${pct(sf.season.hit/sf.season.n)}).` : ""} ${best && best.k === sf.k ? "C'est aussi un pari à valeur." : "Cote faible : ne misez que s'il est aussi en doré."}</p>` : ""}
@@ -1775,6 +1811,73 @@ $("liveBtn").onclick = () => refreshLive(true);
 $("scoreBtn").onclick = () => refreshScores(true);
 
 /* ================= Vue : Analyse ================= */
+/* ================= Corners, cartons, tirs et tirs cadrés =================
+   Données football-data.co.uk (x de chaque match joué, statPrev et sp de la saison précédente). Même modèle que
+   backtest/bt_stats.py, testé sur 3 saisons hors échantillon (12 championnats) : moyennes du championnat à domicile et à
+   l'extérieur, coefficient « pour / contre » de chaque équipe tiré vers la saison précédente, loi binomiale négative.
+   Aucune cote de corners ou de cartons n'est disponible : ces probabilités sont l'avis du modèle seul. Elles ne servent
+   ni aux paris verts ni aux tickets. */
+const STAT_DEF = { c: { name: "Corners", i: 0 }, k: { name: "Cartons (jaunes + rouges)", i: 2 }, s: { name: "Tirs", i: 4 }, t: { name: "Tirs cadrés", i: 6 } };
+let STAT_CACHE = null;
+function statState(lg){
+  const SM = DATA.statModel, L = DATA.leagues[lg];
+  if (!SM || !SM.params || !L || L.type === "cup" || L.type === "euro" || !L.statPrev) return null;
+  if (!STAT_CACHE || STAT_CACHE.src !== DATA) STAT_CACHE = { src: DATA, lg: {} };
+  if (lg in STAT_CACHE.lg) return STAT_CACHE.lg[lg];
+  const W0 = SM.params.W0 || 50, out = {};
+  const played = L.matches.filter(m => m.s && m.x).sort((a, b) => a.d < b.d ? -1 : 1);
+  Object.keys(STAT_DEF).forEach(k => {
+    const prev = L.statPrev[k], i = STAT_DEF[k].i; if (!prev) return;
+    let sh = 0, sa = 0, n = 0; const T = {};
+    const mu = () => [(sh + W0 * prev[0]) / (n + W0), (sa + W0 * prev[1]) / (n + W0)];
+    played.forEach(m => {
+      const xh = m.x[i], xa = m.x[i + 1]; if (xh == null || xa == null) return;
+      const u = mu(), th = T[m.h] || (T[m.h] = [0, 0, 0, 0]), ta = T[m.a] || (T[m.a] = [0, 0, 0, 0]);
+      th[0] += xh; th[1] += u[0]; th[2] += xa; th[3] += u[1];
+      ta[0] += xa; ta[1] += u[1]; ta[2] += xh; ta[3] += u[0];
+      sh += xh; sa += xa; n++;
+    });
+    out[k] = { mu: mu(), T, n };
+  });
+  return (STAT_CACHE.lg[lg] = Object.keys(out).length ? out : null);
+}
+function statPredict(lg, h, a, neutral){
+  const S = statState(lg); if (!S) return null;
+  const P0 = DATA.statModel.params, L = DATA.leagues[lg], res = {};
+  const sp = id => { const t = L.teams.find(x => x.id === id); return (t && t.sp) || {}; };
+  Object.keys(S).forEach(k => {
+    const s = S[k], P = P0[k]; if (!P) return;
+    const mb = (s.mu[0] + s.mu[1]) / 2;
+    const coef = id => { const pr = sp(id)[k] || [1, 1], q = [1 + P.B * (pr[0] - 1), 1 + P.B * (pr[1] - 1)], x = s.T[id] || [0, 0, 0, 0];
+      return [(x[0] + P.K * mb * q[0]) / (x[1] + P.K * mb), (x[2] + P.K * mb * q[1]) / (x[3] + P.K * mb)]; };
+    const [ah, dh] = coef(h), [aa, da] = coef(a), muH = neutral ? mb : s.mu[0], muA = neutral ? mb : s.mu[1];
+    res[k] = { h: muH * ah * da, a: muA * aa * dh, R: P.R, Rt: P.Rteam, n: s.n };
+  });
+  return Object.keys(res).length ? res : null;
+}
+// P(X > ligne) pour une binomiale négative de moyenne m et de paramètre R (variance m + m²/R)
+function nbOver(line, m, R){
+  const q = m / (R + m); let p = Math.pow(R / (R + m), R), c = 0;
+  for (let x = 0; x <= Math.floor(line); x++){ c += p; p *= (x + R) / (x + 1) * q; }
+  return Math.max(0, Math.min(1, 1 - c));
+}
+function renderStatBox(lg, H, A, neutral){
+  const box = $("aStatsBox"), S = statPredict(lg, H.id, A.id, neutral);
+  if (!S){ box.hidden = true; return; }
+  box.hidden = false;
+  const P = DATA.statModel.params, rows = [];
+  const row = (lab, p) => `<tr><td>${esc(lab)}<div class="meter"><i style="width:${(p*100).toFixed(1)}%"></i></div></td><td class="r num">${pct(p,1)}</td><td class="r num">${p>0.01?fx(1/p):"—"}</td></tr>`;
+  const ln = x => String(x).replace(".", ",");
+  Object.entries(S).forEach(([k, v]) => {
+    const tot = v.h + v.a;
+    rows.push(`<tr><td colspan="3" style="padding-top:12px"><span class="label" style="margin:0">${esc(STAT_DEF[k].name)} · attendus ${fx(v.h,1)} – ${fx(v.a,1)} (total ${fx(tot,1)})</span></td></tr>`);
+    (P.lines[k] || []).forEach(L => { const p = nbOver(L, tot, v.R); rows.push(row(`Plus de ${ln(L)}`, p) + row(`Moins de ${ln(L)}`, 1 - p)); });
+    (P.teamLines[k] || []).forEach(L => { rows.push(row(`${H.name} : plus de ${ln(L)}`, nbOver(L, v.h, v.Rt)) + row(`${A.name} : plus de ${ln(L)}`, nbOver(L, v.a, v.Rt))); });
+  });
+  $("aStats").innerHTML = rows.join("");
+  const n = Math.min(...Object.values(S).map(v => v.n));
+  $("aStatsHint").textContent = `Modèle seul (aucune cote de corners ni de cartons disponible), calculé sur ${n} matchs joués cette saison et complété par la saison précédente. Testé sur ${DATA.statModel.test.c.n.toLocaleString("fr-FR")} matchs : bien calibré, mais à peine meilleur que la moyenne du championnat pour les corners et les cartons (voir Fiabilité). Ces paris ne sont ni mis en vert ni dans les tickets.`;
+}
 function renderAnalyse(){
   const lg = ui.lg === "all" ? "l1" : ui.lg, L = DATA.leagues[lg], C = CL[lg];
   const names = C.order.slice().sort((a,b)=>a.name.localeCompare(b.name,"fr"));
@@ -1838,6 +1941,7 @@ function renderAnalyse(){
     for (let j=0;j<=5;j++){ const p = r.M[i][j], a = Math.round(Math.min(1,p/pmax)*85), col = i>j?"var(--home)":i===j?"var(--draw)":"var(--away)";
       mx += `<div class="c${i===top[0]&&j===top[1]?" top":""}" title="${i}-${j} : ${pct(p,1)}" style="background:color-mix(in srgb, ${col} ${a}%, var(--surface-2))">${p>=0.01?Math.round(p*100):""}</div>`; } }
   $("aMatrix").innerHTML = mx;
+  renderStatBox(lg, H, A, neutral);
 
   const per = (x,p) => p ? fx(x/p) : "—";
   const rows = C.euro ? [
@@ -2752,7 +2856,19 @@ function openIntuSheet(key, d){
   };
 }
 
+function renderStatFiab(){
+  const SM = DATA.statModel, box = $("fStatsBox"); if (!SM || !SM.test){ box.hidden = true; return; }
+  box.hidden = false;
+  const T = SM.test, ln = x => String(x).replace(".", ","), rows = [];
+  Object.keys(STAT_DEF).forEach(k => { const v = T[k]; if (!v) return;
+    rows.push(`<tr><td colspan="4" style="padding-top:12px"><span class="label" style="margin:0">${esc(STAT_DEF[k].name)} · ${fx(v.meanPred,1)} attendus en moyenne, ${fx(v.meanObs,1)} observés</span></td></tr>`);
+    v.lines.forEach(r => rows.push(`<tr><td>Plus de ${ln(r.line)}</td><td class="r num">${fx(r.annonce,1)} %</td><td class="r num">${fx(r.observe,1)} %</td><td class="r num">${fx((1 - r.brier / r.brierRef) * 100, 1)} %</td></tr>`));
+  });
+  $("fStats").innerHTML = rows.join("");
+  $("fStatsHint").textContent = `${T.c.n.toLocaleString("fr-FR")} matchs des saisons 2023-24 à 2025-26 (5 grands championnats, Championship, League One et Two, 2es divisions espagnole, italienne, allemande et française), prédits chacun avec les seuls matchs joués avant lui ; réglages choisis sur 2020-21 à 2022-23. Source : football-data.co.uk.`;
+}
 function renderFiab(){
+  try { renderStatFiab(); } catch (e) { console.warn(e); }
   renderJournal();
   const B = BT || backtest();
   const recs = ui.lg === "all" ? B.recs : B.recs.filter(r => r.lg === ui.lg);

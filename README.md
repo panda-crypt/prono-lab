@@ -8,8 +8,10 @@ Android vous demandera d'autoriser l'installation depuis cette source : acceptez
 ## Ce que fait l'application
 
 - **Matchs** : les rencontres des 10 prochains jours avec probabilités 1-N-2, buts attendus et pronostic principal ; classement avec bilans domicile/extérieur, forme et xG.
-- **Valeur** : avec une clé The Odds API (gratuite), les cotes sont récupérées en direct depuis le téléphone ; la vraie probabilité est tirée des cotes de Pinnacle (marge retirée) et l'application prend la meilleure cote parmi vos comptes chez les bookmakers agréés en France (Unibet, Winamax, Betclic, PMU). Sans clé : modèle (60 %) + marché (40 %).
-- **Analyse** : n'importe quelle affiche, tous les marchés (double chance, plus/moins de buts, les deux marquent, scores exacts), ajustements manuels.
+- **Valeur** : cotes de référence communes relevées deux fois par jour par la tâche GitHub (clé The Odds API du propriétaire, secret
+  `ODDS_API_KEY` du dépôt), identiques pour toutes les applications ; une clé personnelle peut aussi les actualiser depuis le téléphone ; la vraie probabilité est tirée des cotes de Pinnacle (marge retirée) et l'application prend la meilleure cote parmi vos comptes chez les bookmakers agréés en France (Unibet, Winamax, Betclic, PMU). Sans clé : modèle (60 %) + marché (40 %).
+- **Analyse** : n'importe quelle affiche, tous les marchés (double chance, plus/moins de buts, les deux marquent, scores exacts), ajustements manuels ;
+  corners, cartons et tirs (plus/moins, par équipe) pour les championnats, avis du modèle seul (voir Fiabilité).
 - **Mes paris** : suivi des paris, réglement automatique quand le résultat arrive, bankroll, rendement, limites hebdomadaires et alertes.
 - **Fiabilité** : test du modèle sur les matchs déjà joués de la saison (favori juste, score Brier, calibration).
 

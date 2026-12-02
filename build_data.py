@@ -188,6 +188,72 @@ def load_fd(data, odds_at):
             "matches": matches}
     data["sources"] = data["sources"] + [["football-data.co.uk (autres championnats, et cotes moyennes des 5 grands championnats quand elles sont plus récentes)", "https://www.football-data.co.uk/data.php"]]
 
+# ---------- Corners, cartons, tirs et tirs cadrés (football-data.co.uk) ----------
+# Chaque match joué reçoit x = [corners dom., corners ext., cartons dom., cartons ext., tirs dom., tirs ext., cadrés dom., cadrés ext.]
+# (cartons = jaunes + rouges). La saison précédente donne les moyennes du championnat et un coefficient « pour / contre » par
+# équipe ; l'application fait le reste (statModel). Paramètres testés sur 7 saisons : backtest/bt_stats.py → stats_params.json.
+STAT_COLS = [("HC", "AC"), (("HY", "HR"), ("AY", "AR")), ("HS", "AS"), ("HST", "AST")]
+STAT_KEYS = ["c", "k", "s", "t"]
+def _stat_row(r):
+    out = []
+    for h, a in STAT_COLS:
+        def v(c):
+            if isinstance(c, tuple):
+                xs = [_num(r.get(x)) for x in c]
+                return None if any(x is None for x in xs) else int(sum(xs))
+            x = _num(r.get(c)); return None if x is None else int(x)
+        out += [v(h), v(a)]
+    return out
+def _stat_prior(rows, alias):
+    """Moyennes du championnat (domicile, extérieur) et coefficients pour/contre de chaque équipe sur une saison complète."""
+    xs = [(alias.get(r["HomeTeam"].strip(), r["HomeTeam"].strip()), alias.get(r["AwayTeam"].strip(), r["AwayTeam"].strip()), _stat_row(r)) for r in rows]
+    mu, teams = {}, {}
+    for j, k in enumerate(STAT_KEYS):
+        ok = [(h, a, x[2*j], x[2*j+1]) for h, a, x in xs if x[2*j] is not None and x[2*j+1] is not None]
+        if len(ok) < 50: continue
+        mh, ma = sum(o[2] for o in ok) / len(ok), sum(o[3] for o in ok) / len(ok)
+        if mh <= 0 or ma <= 0: continue
+        mu[k] = [round(mh, 3), round(ma, 3)]
+        T = {}
+        for h, a, xh, xa in ok:
+            th = T.setdefault(h, [0, 0, 0, 0]); ta = T.setdefault(a, [0, 0, 0, 0])
+            th[0] += xh; th[1] += mh; th[2] += xa; th[3] += ma
+            ta[0] += xa; ta[1] += ma; ta[2] += xh; ta[3] += mh
+        for t, v in T.items():
+            teams.setdefault(t, {})[k] = [round(v[0] / v[1], 3), round(v[2] / v[3], 3)]
+    return mu, teams
+
+def attach_stats(data):
+    pf = ROOT / "backtest" / "stats_params.json"
+    if not pf.exists(): return
+    P = json.loads(pf.read_text(encoding="utf-8"))
+    data["statModel"] = {"params": P["params"], "test": P["test"], "fit": P["seasonsFit"], "testSeasons": P["seasonsTest"]}
+    codes = {v: k for k, v in FD_BIG.items()}; codes.update({v[0]: k for k, v in FD.items()})
+    n_all = 0
+    for lg, code in codes.items():
+        L = data["leagues"].get(lg)
+        if not L: continue
+        alias = FD_ALIAS.get(lg, {})
+        cur, prev = _rows(ROOT / "fd" / f"{code}_{FD_SEASON}.csv"), _rows(ROOT / "fd" / f"{code}_{FD_PREV}.csv")
+        ids = {t["id"] for t in L["teams"]}
+        byp = {(m["h"], m["a"]): m for m in L["matches"] if "s" in m}
+        n = 0
+        for r in cur:
+            if r.get("FTHG", "") == "": continue
+            h, a = (alias.get(x.strip(), x.strip()) for x in (r["HomeTeam"], r["AwayTeam"]))
+            m = byp.get((h, a))
+            if not m:
+                if h not in ids or a not in ids: print(f"  ! {lg}: statistiques, équipe football-data inconnue {r['HomeTeam']}-{r['AwayTeam']} (FD_ALIAS)")
+                continue
+            x = _stat_row(r)
+            if any(v is not None for v in x): m["x"] = x; n += 1
+        mu, tp = _stat_prior(prev, alias)
+        if mu: L["statPrev"] = mu
+        for t in L["teams"]:
+            if t["id"] in tp: t["sp"] = tp[t["id"]]
+        n_all += n
+    print(f"statistiques de match (corners, cartons, tirs) : {n_all} matchs")
+
 def load_cups(data, odds_at):
     """Coupes nationales : seuls les matchs entre deux équipes suivies (même pays) sont gardés ; la force de chaque
     équipe vient de son championnat, corrigée de l'écart entre divisions (calculé dans l'application, voir bt_cups.py)."""
@@ -321,6 +387,9 @@ def build(generated_at, odds_at):
     load_fd(data, fx_at or generated_at[:10])
     load_cups(data, odds_at)
     load_espn(data)
+    attach_stats(data)
+    feed = ROOT / "raw" / "odds_feed.json"      # relevé commun The Odds API (fetch_odds.py) ; l'application ignore les cotes de plus de 48 h
+    if feed.exists(): data["oddsFeed"] = json.loads(feed.read_text(encoding="utf-8"))
     return data
 
 if __name__ == "__main__":

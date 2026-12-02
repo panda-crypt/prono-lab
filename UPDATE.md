@@ -16,6 +16,10 @@ garder les données précédentes de ce championnat et le signaler dans le messa
 
 Les noms d'équipes doivent être **exactement** ceux de statz.ai (ceux déjà présents dans les fichiers).
 
+**Corners, cartons et tirs** : `fd/E0…D1_2627.csv` (5 grands championnats) et les fichiers des autres championnats, téléchargés par la
+même tâche ; rien à faire à la main. **Cotes communes** : `raw/odds_feed.json`, écrit par `fetch_odds.py` dans la même tâche si le
+secret `ODDS_API_KEY` existe ; ne pas le modifier à la main.
+
 **Autres championnats** (Championship, League One/Two, Écosse, 2. Bundesliga, Serie B, LaLiga 2, Ligue 2, Eredivisie, Belgique,
 Portugal, Turquie, Grèce) : le dossier `fd/` est mis à jour automatiquement deux fois par jour par la tâche GitHub
 « Autres championnats » (football-data.co.uk), qui reconstruit aussi `data.json`. Ne pas modifier `fd/` à la main ;
