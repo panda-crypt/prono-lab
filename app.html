@@ -1897,7 +1897,7 @@ function renderAnalyse(){
     ["ao1","aoN","ao2"].forEach((id,i) => $(id).value = od.o ? od.o[i] : "");
     ["aoO","aoU"].forEach((id,i) => $(id).value = od.ou ? od.ou.o[i] : "");
     ["aoY","aoNo"].forEach((id,i) => $(id).value = od.btts ? od.btts.o[i] : "");
-    $("aOddsSrc").textContent = fixt && fixt.odds ? `Cotes ${fixt.odds.bk}, relevées le ${fixt.odds.at.split("-").reverse().join("/")}. Modifiez-les si votre bookmaker propose mieux.` : "Pas de cote relevée pour cette affiche : saisissez celles de votre bookmaker.";
+    $("aOddsSrc").textContent = fixt && fixt.odds ? (fixt.odds.sharp ? `Cotes de référence (${fixt.odds.fairSrc}) relevées le ${fmtDay(fixt.odds.at)} à ${fmtTime(fixt.odds.at)}${fixt.odds.noFr ? " ; pas encore de cote chez vos bookmakers" : " ; meilleure cote chez vos bookmakers ci-dessus"}. Modifiez-les si votre bookmaker propose mieux.` : `Cotes ${fixt.odds.bk}, relevées le ${fixt.odds.at.split("-").reverse().join("/")}. Modifiez-les si votre bookmaker propose mieux.`) : "Pas de cote relevée pour cette affiche : saisissez celles de votre bookmaker.";
     $("aAdjH").value = 0; $("aAdjA").value = 0; $("aNeutral").checked = false; $("aiOut").textContent = "";
   }
   const H = C.T[ui.aH], A = C.T[ui.aA];
