@@ -1,6 +1,6 @@
 #tz=paris  (heures de Paris = heures de la péninsule ; source rfef.es, communiqué du 23/11 ; seuls les matchs entre deux clubs de LaLiga 2)
 1 Dec 2026|20:00|Albacete|Las Palmas|2-1 (2-0)
-2 Dec 2026|18:30|Ceuta|Cadiz|
-2 Dec 2026|20:00|Almeria|Granada|
-2 Dec 2026|20:00|Eldense|Tenerife|
-2 Dec 2026|20:00|Sabadell|Sp Gijon|
+2 Dec 2026|18:30|Ceuta|Cadiz|1-1 (1-0)
+2 Dec 2026|20:00|Almeria|Granada|0-2 (0-2)
+2 Dec 2026|20:00|Eldense|Tenerife|1-2 (0-1)
+2 Dec 2026|20:00|Sabadell|Sp Gijon|0-3 (0-1)
