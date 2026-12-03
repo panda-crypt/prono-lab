@@ -2907,7 +2907,7 @@ function renderFiab(){
     ["Victoire à l'extérieur", avg(r=>r.pr[2]), avg(r=>r.out===2)],
     ["Plus de 2,5 buts", avg(r=>r.o25), avg(r=>r.over)],
     ["Les deux marquent", avg(r=>r.btts), avg(r=>r.bt)],
-  ].map(([k,a,b]) => { const se = Math.sqrt(b*(1-b)/n), d = b - a, flag = Math.abs(d) > 2*se ? `<span class="tag warn">biais ${d>0?"sous-estimé":"surestimé"}</span>` : `<span class="tag good">dans la marge</span>`;
+  ].map(([k,a,b]) => { const se = Math.sqrt(a*(1-a)/n) /* écart-type si le modèle a raison (probabilité annoncée) */, d = b - a, flag = Math.abs(d) > 2*se ? `<span class="tag warn">biais ${d>0?"sous-estimé":"surestimé"}</span>` : `<span class="tag good">dans la marge</span>`;
     return `<tr><td>${k}</td><td class="r num">${pct(a)}</td><td class="r num">${pct(b)}</td><td class="r">${flag}</td></tr>`; }).join("");
   $("fLeagues").innerHTML = Object.entries(B.per).map(([lg,q]) => `<tr><td>${esc(DATA.leagues[lg].name)}</td><td class="r num">${q.n}</td><td class="r num">${pct(q.ok/q.n)}</td><td class="r num">${fx(q.brier/q.n,3)}</td></tr>`).join("");
 }
