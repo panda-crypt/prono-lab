@@ -461,7 +461,7 @@ table{border-collapse:collapse;width:100%}
         <p class="hint">Test sur la saison en cours : pour chaque match joué, le modèle est recalculé uniquement avec les matchs disputés avant, puis comparé au résultat réel. Les xG match par match n'étant pas disponibles pour le passé, ce test utilise les buts et la saison 2025-26.</p>
         <div class="panel">
           <p class="label">Test sur 7 saisons passées (2019-2026)</p>
-          <p class="hint" style="margin:0 0 8px">10 510 matchs des 5 grands championnats, rejoués journée par journée avec les vraies cotes de l'époque (Pinnacle et Bet365, source football-data.co.uk). Bet365 sert d'équivalent aux bookmakers français, qui prennent en général un peu plus de marge : la réalité en France est un peu moins favorable.</p>
+          <p class="hint" style="margin:0 0 8px">10 510 matchs des 5 grands championnats, rejoués journée par journée avec les vraies cotes de l'époque (Pinnacle et Bet365, source football-data.co.uk). Bet365 sert d'équivalent aux bookmakers français, qui prennent nettement plus de marge : sur les 5 grands championnats, Bet365 rend environ 95 % des mises en 1N2, les bookmakers français 89 à 91 % (relevé du 3/12/2026). Chaque sélection coûte donc 4 à 6 points de plus en France : un combiné de 3 victoires à −13 % chez Bet365 est plutôt vers −25 % chez Unibet.</p>
           <ul class="legs bt-list"><li class="leg"><div><strong>Paris verts, test honnête</strong> : corrections apprises uniquement sur les saisons précédentes<br><span class="hint">5 389 paris · réussis 84,3 % pour 82,7 % annoncé</span></div><div class="r num edge-neg">−5,6 %<br><span class="hint">aux vraies cotes</span></div></li><li class="leg"><div><strong>Paris dorés</strong> : cote supérieure d'au moins 2 % à la juste cote de Pinnacle<br><span class="hint">148 paris</span></div><div class="r num">+6 % (± 25)<br>CLV +1,3 %</div></li><li class="leg"><div>Valeur selon le modèle seul (sans cotes en direct)<br><span class="hint">2 637 paris</span></div><div class="r num edge-neg">−6,4 % (± 6)</div></li><li class="leg"><div>Paris verts (événement le plus probable)<br><span class="hint">2 440 paris · réussis ≈ 82 %</span></div><div class="r num edge-neg">−5,2 %</div></li><li class="leg"><div>Simple le plus sûr de la semaine<br><span class="hint">224 paris · réussis 81 %</span></div><div class="r num edge-neg">−8 %</div></li><li class="leg"><div>Combiné de 3 paris verts<br><span class="hint">216 paris · réussis 73 %</span></div><div class="r num edge-neg">−16 %</div></li><li class="leg"><div>Combiné de 3 victoires<br><span class="hint">222 paris · réussis 47 %</span></div><div class="r num edge-neg">−13 %</div></li><li class="leg"><div>Jackpot ×50 (7 matchs en moyenne)<br><span class="hint">206 paris · réussis 0</span></div><div class="r num edge-neg">−100 %</div></li></ul>
           <p class="hint" style="margin:8px 0 0"><strong>Ce qu'il faut en retenir.</strong> Seuls les paris dorés, fondés sur les cotes de Pinnacle, battent la cote de clôture (CLV positif) : la méthode est juste, mais les occasions sont rares (environ une toutes les deux semaines sur les 5 championnats) et le résultat reste incertain. Les paris verts passent aussi souvent qu'annoncé mais perdent la marge du bookmaker ; les combinés la multiplient. Le modèle seul perd : sans cotes en direct, l'application ne conseille plus de mise.</p>
         </div>
@@ -1322,7 +1322,7 @@ function applyLive(){
     const fr = v.fr || (v.mine && FR_KEY[v.mine.key] ? { [FR_KEY[v.mine.key]]: v.mine.o } : {});
     const o = [0,0,0], keys = [null,null,null];
     mine.forEach(b => { const q = fr[b]; if (q) [0,1,2].forEach(i => { if (q[i] > o[i]) { o[i] = q[i]; keys[i] = b; } }); });
-    m.odds = { sharp: true, at, fair: v.fair, fairSrc: v.src, n: v.n, o, bkKeys: keys, bkPer: keys.map(b => b ? BOOKS[b][0] : ""), noFr: !keys.some(Boolean) };
+    m.odds = { sharp: true, at, fair: v.fair, fairSrc: v.src, n: v.n, o, bkKeys: keys, bkPer: keys.map(b => b ? BOOKS[b][0] : ""), noFr: !keys.some(Boolean), fr };
   });
 }
 /* Scores récupérés en direct avec la clé de cotes : les paris et tickets sont réglés le soir même,
@@ -2285,6 +2285,36 @@ function mkTicket(kind, name, legs, extra = {}){
 // Garde-fous communs (audit du 27/10) : pas de mise sur les jackpots, les tickets nettement perdants ou les cotes périmées
 const EV_FLOOR = -0.05;
 const legOdds = l => { const m = l.m && l.m.odds ? l.m : findMatch({ lg: l.lg, h: l.h || (l.m && l.m.h), a: l.a || (l.m && l.m.a), d: l.d || (l.m && l.m.d) }); return m && m.odds ? m : null; };
+/* Cote du ticket chez chaque bookmaker agréé en France (audit du 04/12) : un combiné se joue chez un seul bookmaker, donc on
+   compare la cote du ticket entier, pas la meilleure cote sélection par sélection. Victoire, nul, double chance et remboursé si
+   nul : cote de ce bookmaker (double chance déduite comme ailleurs) ; autres marchés : cote affichée, la même partout. */
+const FR_BOOKS = ["unibet", "winamax", "betclic", "pmu"], BOOK_MK = ["1", "N", "2", "1N", "N2", "12", "DNB1", "DNB2"];
+function ticketBooks(t){
+  if (t.kind === "system" || !t.legs.length) return null;
+  const cmpLegs = t.legs.filter(l => BOOK_MK.includes(l.k)); if (!cmpLegs.length) return null;
+  const rows = FR_BOOKS.map(b => {
+    let O = 1, at = "";
+    for (const l of t.legs){
+      if (!BOOK_MK.includes(l.k)){ O *= l.o; continue; }
+      const m = legOdds(l), q = m && m.odds && m.odds.fr && m.odds.fr[b];
+      if (!q || m.s) return null;
+      O *= +oddsFor({ odds: { o: q } }, l.k, l.p).o.toFixed(2);
+      if (m.odds.at && (!at || m.odds.at < at)) at = m.odds.at;
+    }
+    return { b, O, at };
+  }).filter(Boolean);
+  if (rows.length < 2) return null;
+  rows.at = rows.reduce((a, r) => !a || (r.at && r.at < a) ? r.at : a, "");
+  const best = rows.reduce((x, y) => y.O > x.O ? y : x), mine = myBooks(), myBest = rows.filter(r => mine.includes(r.b)).sort((x, y) => y.O - x.O)[0] || null;
+  return { rows, best, myBest, partial: cmpLegs.length < t.legs.length, n: cmpLegs.length };
+}
+function ticketBooksHtml(tb){
+  if (!tb) return "";
+  const cell = r => { const s = `${esc(BOOKS[r.b][0])} ${fx(r.O)}`; return r === tb.best ? `<strong>${s} ★</strong>` : s; };
+  const gap = tb.myBest && tb.myBest !== tb.best && tb.myBest.O > 0 ? tb.best.O / tb.myBest.O - 1 : 0;
+  return `<p class="hint" style="margin:0">Cote du ticket entier${tb.rows.at ? ` (relevé du ${fmtDay(tb.rows.at)} ${fmtTime(tb.rows.at)})` : ""} : ${tb.rows.map(cell).join(" · ")}.${gap >= 0.01 ? ` ${esc(BOOKS[tb.best.b][0])} paie ${pct(gap)} de plus que ${esc(BOOKS[tb.myBest.b][0])} pour le même ticket${mineHint(tb)}.` : ""}${tb.partial ? ` Comparaison sur ${tb.n} sélection${tb.n > 1 ? "s" : ""} (victoire, nul, double chance) ; les autres gardent la cote affichée.` : ""}</p>`;
+}
+const mineHint = tb => PUB || myBooks().includes(tb.best.b) ? "" : ` (cochez vos comptes dans Mes paris pour le jouer là)`;
 const staleLeg = l => { if (l.est) return false; const m = legOdds(l); return !!(m && m.odds.at && hoursSince(m.odds.at) > STALE_H); };
 function stakeGuard(t){
   if (t.jackpot) return { stake: 0, why: "Jeu, pas un placement : aucune mise conseillée (0 jackpot gagnant sur 206 en 7 saisons testées). Si vous jouez, misez une somme que vous acceptez de perdre" };
@@ -2618,6 +2648,7 @@ function renderTickets(){
   $("tHint").textContent = DS.cur ? `Tickets du ${fmtDay(DS.cur.day + "T12:00")}, proposés à ${fmtTime(DS.cur.at)} · ils ne changent plus de la journée et sont enregistrés dans l'Archive` : "";
   if (!T.length){ $("tList").innerHTML = `<div class="empty">Pas assez de matchs dans les prochains jours pour composer des tickets. Revenez après la prochaine mise à jour des données.</div>`; }
   else {
+    const TB = T.map(ticketBooks);
     $("tList").innerHTML = T.map((t, i) => {
       const [rc, rl, col] = RISK(t.P), kind = t.kind === "system" ? "Système 2/3" : t.kind === "combo" ? `Combiné · ${t.legs.length} sélections` : "Simple";
       const gain = t.kind === "system" ? `${eur(t.stake * t.lo)} à ${eur(t.stake * t.hi)}` : eur(t.stake * t.O);
@@ -2633,17 +2664,19 @@ function renderTickets(){
           <div><span>Gain possible</span><b>${t.stake > 0 ? gain : `× ${t.kind === "system" ? fx(t.hi,1) : fx(t.O)} la mise`}</b></div>
         </div>
         <p class="hint" style="margin:0">${t.ev >= 0 ? `<strong class="edge-pos">Espérance positive : ${pct(t.ev)}</strong> par euro misé.` : `Espérance : <strong>${pct(t.ev)}</strong> par euro misé (la marge des bookmakers${t.legs.length > 1 ? " se multiplie à chaque sélection" : ""}).`} ${esc(t.why)}.${t.est ? " Cotes marquées ≈ : estimées, vérifiez-les chez votre bookmaker." : ""}${t.jackpot ? (t.mixed ? " Version mixte : victoires, doubles chances, buts et « les deux marquent » ; plus de matchs pour la même cote, donc moins de chances que la version simple." : " Version optimale : la combinaison qui a le plus de chances d'atteindre cette cote, surtout des victoires de favoris.") : ""}</p>
-        <div class="row"><button class="btn sm" type="button" data-tkstep="${i}">Reporter pas à pas</button><button class="btn sm ghost" type="button" data-tk="${i}">${PUB ? "Copier le ticket" : "Copier et ouvrir " + esc(book()[0])}</button></div>
+        ${ticketBooksHtml(TB[i])}
+        <div class="row"><button class="btn sm" type="button" data-tkstep="${i}">Reporter pas à pas</button><button class="btn sm ghost" type="button" data-tk="${i}">${PUB ? "Copier le ticket" : "Copier et ouvrir " + esc(book(TB[i] && TB[i].myBest ? TB[i].myBest.b : null)[0])}</button></div>
       </article>`;
     }).join("");
     $("tList").querySelectorAll("[data-tkstep]").forEach(b => b.onclick = () => openStepSheet(T[+b.dataset.tkstep]));
     $("tList").querySelectorAll("[data-tk]").forEach(b => b.onclick = () => {
-      const t = T[+b.dataset.tk]; copyText(ticketText(t));
-      const [bn, bu, kw] = book();
+      const i = +b.dataset.tk, t = T[i]; copyText(ticketText(t));
+      // parmi les comptes de l'utilisateur, le bookmaker qui paie le plus le ticket entier
+      const [bn, bu, kw] = book(TB[i] && TB[i].myBest ? TB[i].myBest.b : null);
       openBook(kw, bu, bn, "Ticket");
     });
   }
-  $("tNote").innerHTML = `Les tickets sont classés du <strong>plus risqué</strong> (grosse cote, rarement gagnant) au <strong>plus sûr</strong> (petite cote, gagne souvent). La chance de gain d'un combiné est le produit des chances de chaque sélection : trois paris à 80 % ne font qu'environ 51 % ensemble. Le <strong>système 2 sur 3</strong> joue les trois doubles possibles : il rapporte si au moins deux sélections passent. La mise conseillée suit la Kelly ¼ quand le ticket a une espérance positive ; sinon c'est une petite mise de loisir, à ne jamais augmenter pour « se refaire ». Une seule sélection par match, un même match dans 2 tickets au plus ; matchs d'aujourd'hui et de demain (jusqu'au surlendemain s'il en manque, et pour les jackpots). Les matchs où le bookmaker garde plus de 15 % de marge (taux de retour sous 85 %) sont écartés. Les cotes de double chance sont déduites des cotes 1N2 puis réduites de 3 %, comme le font en général les bookmakers. Les combinés sont des paris distincts sur Unibet : vérifiez chaque cote avant de valider.`;
+  $("tNote").innerHTML = `Les tickets sont classés du <strong>plus risqué</strong> (grosse cote, rarement gagnant) au <strong>plus sûr</strong> (petite cote, gagne souvent). La chance de gain d'un combiné est le produit des chances de chaque sélection : trois paris à 80 % ne font qu'environ 51 % ensemble. Le <strong>système 2 sur 3</strong> joue les trois doubles possibles : il rapporte si au moins deux sélections passent. La mise conseillée suit la Kelly ¼ quand le ticket a une espérance positive ; sinon c'est une petite mise de loisir, à ne jamais augmenter pour « se refaire ». Une seule sélection par match, un même match dans 2 tickets au plus ; matchs d'aujourd'hui et de demain (jusqu'au surlendemain s'il en manque, et pour les jackpots). Les matchs où le bookmaker garde plus de 15 % de marge (taux de retour sous 85 %) sont écartés. Les cotes de double chance sont déduites des cotes 1N2 puis réduites de 3 %, comme le font en général les bookmakers. Un combiné se joue chez un seul bookmaker : sous chaque ticket, sa cote entière chez Unibet, Winamax, Betclic et PMU (★ la meilleure, d'après le dernier relevé), et le bouton ouvre celui de vos comptes qui paie le plus. Vérifiez chaque cote avant de valider.`;
 }
 
 /* ================= Vue : Metabet (laboratoire métaphysique) =================
