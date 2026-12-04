@@ -6,34 +6,11 @@ Clés : noms des équipes exactement comme dans raw/<championnat>.txt.
                    le match est retiré des paris verts, des tickets et des jackpots.
   lvl = "info"   : à savoir, sans effet sur les propositions (ex. un titulaire incertain).
 """
-CHECKED_AT = "2026-11-30T08:50"   # date et heure de Paris de la dernière vérification
+CHECKED_AT = "2026-12-04T08:50"   # date et heure de Paris de la dernière vérification
 CONTEXT = {
- "l1": {},
- "pl": {
-    ('Liverpool', 'Sunderland'): {"lvl": 'alerte', "why": 'Liverpool : Ekitike et Gakpo forfaits, Leoni et Bradley absents, Gravenberch très incertain', "src": 'https://www.sportsmole.co.uk/football/liverpool/injury-news/injuries-and-suspensions/anyone-back-for-iraola-liverpool-injury-suspension-list-vs-sunderland_610153.html'},
-    ('Brentford', 'Arsenal'): {"lvl": 'alerte', "why": 'Arsenal : Saka et Zubimendi forfaits (Raya de retour) ; Brentford sans Igor Thiago (suspendu), Collins, Henry, Hickey', "src": 'https://www.thestatszone.com/brentford-vs-arsenal-preview-team-news-prediction-243439'},
-    ('Newcastle United', 'Manchester United'): {"lvl": 'info', "why": 'MU : Maguire suspendu, Sesko, Baleba et Ugarte blessés, Rashford incertain', "src": 'https://www.sportsmole.co.uk/football/man-utd/injury-news/injuries-and-suspensions/maguire-out-sesko-rashford-latest-man-united-injury-suspension-list-vs-newcastle_610118.html'},
-    ('AFC Bournemouth', 'Brighton & Hove Albion'): {"lvl": 'info', "why": 'Brighton : Boscagli et Costinha suspendus, Mitoma et Ferguson blessés, Dunk incertain ; Bournemouth sans Kluivert (exclu)', "src": 'https://premierleaguenewsnow.com/2026/11/30/brighton-predicted-lineup-bournemouth-struijk/'},
-    ('Aston Villa', 'Everton'): {"lvl": 'info', "why": 'Everton : Tarkowski suspendu ; Villa sans Onana ni Ruggeri', "src": 'https://www.thestatszone.com/aston-villa-vs-everton-preview-team-news-prediction-243435'},
-    ('Tottenham Hotspur', 'Fulham'): {"lvl": 'info', "why": 'Tottenham : Simons, Odobert, Mudryk, Savinho et Tel absents ; Fulham : Andersen et Smith Rowe incertains', "src": 'https://www.thestatszone.com/tottenham-vs-fulham-preview-team-news-prediction-243471'},
-    ('Manchester City', 'Leeds United'): {"lvl": 'info', "why": 'City : Semenyo incertain (retour de blessure)', "src": 'https://www.sportsmole.co.uk/football/man-city/injury-news/injuries-and-suspensions/will-semenyo-finally-return-man-city-injury-list-for-leeds-clash_610166.html'},
+ "l1": {
+    ('Toulouse', 'Paris Saint Germain'): {"lvl": 'info', "why": 'PSG : Kvaratskhelia et Doué probablement out pour la saison (ligaments croisés), Nuno Mendes touché, Longoni incertain ; Toulouse : Nicolaisen incertain', "src": 'https://www.sportsmole.co.uk/football/toulouse/preview/toulouse-vs-psg-prediction-team-news-lineups_610307.html'},
  },
- "liga": {
-    ('Real Sociedad', 'Real Madrid'): {"lvl": 'info', "why": 'Real : Bellingham suspendu, Rodrygo, Endrick et Asencio absents, Alexander-Arnold incertain', "src": 'https://www.ysscores.com/en/news/14108663/bellingham-misses-sociedad-clash-and-this-is-the-truth-about-konat%C3%A9s-suspension'},
-    ('FC Barcelona', 'Atlético Madrid'): {"lvl": 'info', "why": 'Atlético : Lookman et Sørloth blessés, Pubill suspendu ; Barça sans Marc Bernal, De Jong touché', "src": 'https://www.forbes.com/sites/samleveridge/2026/11/29/atltico-madrid-expected-lineup-and-team-news-vs-fc-barcelona-la-liga/'},
-    ('Espanyol', 'Getafe'): {"lvl": 'info', "why": 'Getafe : Djené suspendu, Boselli et Abqar incertains ; Espanyol sans Kike García ni Riedel (suspendu)', "src": 'https://www.futbolfantasy.com/partidos/22556-espanyol-getafe'},
- },
- "sa": {
-    ('Cagliari', 'AC Milan'): {"lvl": 'info', "why": 'Milan : Modrić, Loftus-Cheek, Saelemaekers, Pavlović et Gabbia absents', "src": 'https://www.tuttosport.com/news/calcio/serie-a/2026/11/30-152892269/cagliari-milan_probabili_formazioni_aggiornate_orario_e_dove_vedere_in_tv_e_streaming_la_serie_a'},
-    ('Lecce', 'Atalanta'): {"lvl": 'info', "why": 'Atalanta : Carnesecchi, Hien, Kossounou et Raspadori absents', "src": 'https://www.tuttosport.com/news/calcio/serie-a/2026/11/30-152892074/lecce-atalanta_probabili_formazioni_aggiornate_e_diretta_dove_si_vede_in_tv_e_streaming'},
- },
- "bl": {},
- "dfb": {
-    ('Eintracht Frankfurt', 'Borussia Dortmund'): {"lvl": 'info', "why": 'Dortmund : Can, Inácio et Lerma absents, Guirassy incertain ; Francfort : Uzun incertain', "src": 'https://tipsterio.de/sportwetten-tipps/eintracht-frankfurt-vs-borussia-dortmund-wett-tipp-prognose-02-12-2026'},
-    ('Bayer 04 Leverkusen', 'RB Leipzig'): {"lvl": 'info', "why": 'Gardiens de coupe attendus (Blaswich à Leverkusen) ; Leipzig sans Lukeba ni Ouédraogo', "src": 'https://tipsterio.de/sportwetten-tipps/bayer-leverkusen-vs-rb-leipzig-wett-tipp-prognose-02-12-2026'},
- },
- "cit": {
-    ('Juventus', 'Sassuolo'): {"lvl": 'info', "why": 'Juve : K. Thuram et Locatelli absents, Yıldız incertain', "src": 'https://pensebet.com/pronostic-juventus-sassuolo-coppa-italia-29-11-2026/'},
- },
+ "pl": {}, "liga": {}, "sa": {}, "bl": {}, "dfb": {}, "cit": {},
  "ucl": {}, "uel": {}, "uecl": {},
 }
