@@ -106,7 +106,7 @@
 29 Nov 2026|14:00|Auxerre|Olympique Marseille|0-2
 29 Nov 2026|16:15|Toulouse|Rennes|3-2
 29 Nov 2026|19:45|Olympique Lyonnais|Monaco|1-3
-4 Dec 2026|19:45|Toulouse|Paris Saint Germain|0-2
+4 Dec 2026|19:45|Toulouse|Paris Saint Germain|0-2 (0-2)
 5 Dec 2026|16:15|LOSC Lille|Auxerre|
 5 Dec 2026|19:45|Lens|Le Havre|
 5 Dec 2026|19:45|Monaco|Angers SCO|

@@ -1,1 +1,13 @@
-#tz=paris
+#tz=paris  (heures de Paris = heure du Royaume-Uni + 1 ; 2e tour : tirage thefa.com du 9/11, horaires thefa.com du 12/11 « all other fixtures 3pm Saturday 5 December », Wycombe–MK Dons avancé au vendredi : wwfc.com, VAVEL)
+4 Dec 2026|20:45|Wycombe|Milton Keynes Dons|0-2 (0-1)
+5 Dec 2026|16:00|Chesterfield|Cheltenham|
+5 Dec 2026|16:00|Wigan|Barnsley|
+5 Dec 2026|16:00|Exeter|Stevenage|
+5 Dec 2026|16:00|Colchester|Mansfield|
+5 Dec 2026|16:00|Rochdale|Newport County|
+5 Dec 2026|16:00|Port Vale|Leyton Orient|
+5 Dec 2026|16:00|Grimsby|Oldham|
+5 Dec 2026|16:00|Shrewsbury|Burton|
+5 Dec 2026|16:00|Rotherham|Bristol Rvs|
+5 Dec 2026|16:00|Reading|Stockport|
+6 Dec 2026|16:15|Crewe|Plymouth|
