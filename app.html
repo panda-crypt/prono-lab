@@ -543,7 +543,7 @@ let DATA = EMBEDDED;
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const pct = (p, d=0) => (p*100).toFixed(d).replace(".", ",") + " %";
+const pct = (p, d=0) => (p*100).toFixed(d).replace(/^-(0(\.0+)?)$/, "$1").replace(".", ",") + " %";   // pas de « -0 % »
 const fx = (x, d=2) => (+x).toFixed(d).replace(".", ",");
 const eur = x => (x<0?"−":"") + Math.abs(x).toFixed(2).replace(".", ",") + " €";
 const DAYS = ["dim.","lun.","mar.","mer.","jeu.","ven.","sam."], MONTHS = ["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
