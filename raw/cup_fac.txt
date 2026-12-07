@@ -1,4 +1,4 @@
-#tz=paris  (heures de Paris = heure du Royaume-Uni + 1 ; 2e tour : tirage thefa.com du 9/11, horaires thefa.com du 12/11 « all other fixtures 3pm Saturday 5 December », Wycombe–MK Dons avancé au vendredi : wwfc.com, VAVEL ; scores du 5/12 à 90 minutes : thefa.com « 2R wrap » du 5/12, VAVEL, gazette-news)
+#tz=paris  (heures de Paris = heure du Royaume-Uni + 1 ; 2e tour : tirage thefa.com du 9/11, horaires thefa.com du 12/11 « all other fixtures 3pm Saturday 5 December », Wycombe–MK Dons avancé au vendredi : wwfc.com, VAVEL ; scores du 5/12 à 90 minutes : thefa.com « 2R wrap » du 5/12, VAVEL, gazette-news ; Crewe–Plymouth du 6/12 à 90 minutes : thefa.com « second round wrap » du 6/12, pafc.co.uk)
 4 Dec 2026|20:45|Wycombe|Milton Keynes Dons|0-2 (0-1)
 5 Dec 2026|16:00|Chesterfield|Cheltenham|3-1 (2-0)
 5 Dec 2026|16:00|Wigan|Barnsley|2-1 (2-0)
@@ -10,4 +10,4 @@
 5 Dec 2026|16:00|Shrewsbury|Burton|3-2
 5 Dec 2026|16:00|Rotherham|Bristol Rvs|3-0 (3-0)
 5 Dec 2026|16:00|Reading|Stockport|2-1
-6 Dec 2026|16:15|Crewe|Plymouth|
+6 Dec 2026|16:15|Crewe|Plymouth|2-2 (1-0)
