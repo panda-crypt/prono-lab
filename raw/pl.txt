@@ -148,3 +148,7 @@
 13 Dec 2026|16:30|Coventry City|Aston Villa|
 13 Dec 2026|19:00|Crystal Palace|Manchester United|
 14 Dec 2026|20:00|Hull City|Tottenham Hotspur|
+19 Dec 2026|12:30|Brentford|Newcastle United|
+19 Dec 2026|15:00|AFC Bournemouth|Coventry City|
+19 Dec 2026|15:00|Leeds United|Fulham|
+19 Dec 2026|15:00|Manchester City|Hull City|

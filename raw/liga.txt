@@ -160,3 +160,5 @@
 13 Dec 2026|17:30|Real Sociedad|Getafe|
 13 Dec 2026|20:00|Real Madrid|Osasuna|
 14 Dec 2026|20:00|Espanyol|Celta de Vigo|
+19 Dec 2026|13:00|Sevilla|Racing Santander|
+19 Dec 2026|15:15|Valencia|Espanyol|
