@@ -3689,21 +3689,29 @@
 "utc": "2026-12-08T11:00Z",
 "h": "Athletic Club",
 "a": "Alavés",
-"st": "STATUS_SCHEDULED"
+"st": "STATUS_FULL_TIME",
+"s": [
+2,
+2
+]
 },
 {
 "id": "401882439",
 "utc": "2026-12-08T12:00Z",
 "h": "FC Badalona",
 "a": "Valencia",
-"st": "STATUS_SCHEDULED"
+"st": "STATUS_FULL_TIME",
+"s": [
+3,
+2
+]
 },
 {
 "id": "401882443",
 "utc": "2026-12-08T15:00Z",
 "h": "Atlético Madrid",
 "a": "Tenerife",
-"st": "STATUS_SCHEDULED"
+"st": "STATUS_SECOND_HALF"
 },
 {
 "id": "401882440",
