@@ -3744,14 +3744,14 @@
 "utc": "2026-12-09T17:00Z",
 "h": "Deportivo",
 "a": "Real Sociedad",
-"st": "STATUS_SCHEDULED"
+"st": "STATUS_SECOND_HALF"
 },
 {
 "id": "401882441",
 "utc": "2026-12-09T18:00Z",
 "h": "Eibar",
 "a": "Dux Logroño",
-"st": "STATUS_SCHEDULED"
+"st": "STATUS_HALFTIME"
 },
 {
 "id": "401882437",
