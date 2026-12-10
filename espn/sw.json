@@ -3744,21 +3744,33 @@
 "utc": "2026-12-09T17:00Z",
 "h": "Deportivo",
 "a": "Real Sociedad",
-"st": "STATUS_SECOND_HALF"
+"st": "STATUS_FULL_TIME",
+"s": [
+2,
+2
+]
 },
 {
 "id": "401882441",
 "utc": "2026-12-09T18:00Z",
 "h": "Eibar",
 "a": "Dux Logroño",
-"st": "STATUS_HALFTIME"
+"st": "STATUS_FULL_TIME",
+"s": [
+0,
+1
+]
 },
 {
 "id": "401882437",
 "utc": "2026-12-09T19:00Z",
 "h": "Sevilla",
 "a": "Granada",
-"st": "STATUS_SCHEDULED"
+"st": "STATUS_FULL_TIME",
+"s": [
+1,
+0
+]
 },
 {
 "id": "401882431",
