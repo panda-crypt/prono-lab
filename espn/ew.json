@@ -2303,14 +2303,22 @@
 "utc": "2026-12-11T19:00Z",
 "h": "Everton",
 "a": "Arsenal",
-"st": "STATUS_SCHEDULED"
+"st": "STATUS_FULL_TIME",
+"s": [
+1,
+4
+]
 },
 {
 "id": "401902846",
 "utc": "2026-12-11T19:00Z",
 "h": "Tottenham Hotspur",
 "a": "Charlton Athletic",
-"st": "STATUS_SCHEDULED"
+"st": "STATUS_FULL_TIME",
+"s": [
+1,
+0
+]
 },
 {
 "id": "401902848",
