@@ -71,21 +71,21 @@
 26 Nov 2026|21:00|CSKA Sofia|Trabzonspor|1-2
 26 Nov 2026|21:00|Braga|KuPS Kuopio|4-0
 26 Nov 2026|21:00|Freiburg|Twente|2-1
-10 Dec 2026|16:30|Kairat Almaty|Universitatea Craiova|
-10 Dec 2026|18:45|Riga|Atalanta|
-10 Dec 2026|18:45|Brann|Braga|
-10 Dec 2026|18:45|Copenhagen|Lugano|
-10 Dec 2026|18:45|Iberia Tbilisi|Crvena Zvezda|
-10 Dec 2026|18:45|KuPS Kuopio|CSKA Sofia|
-10 Dec 2026|18:45|Freiburg|Panathinaikos|
-10 Dec 2026|18:45|Getafe|Inter Escaldes|
-10 Dec 2026|18:45|Trabzonspor|Jablonec|
-10 Dec 2026|18:45|Lincoln Red Imps|Midtjylland|
-10 Dec 2026|21:00|Aarhus|Twente|
-10 Dec 2026|21:00|Sint-Truidense|Ajax|
-10 Dec 2026|21:00|Hearts|Borac|
-10 Dec 2026|21:00|Brighton|Monaco|
-10 Dec 2026|21:00|Egnatia|Kauno Žalgiris|
-10 Dec 2026|21:00|Thun|Gent|
-10 Dec 2026|21:00|Hajduk Split|Nordsjælland|
-10 Dec 2026|21:00|Mjällby|Pafos|
+10 Dec 2026|16:30|Kairat Almaty|Universitatea Craiova|0-3
+10 Dec 2026|18:45|Riga|Atalanta|1-6
+10 Dec 2026|18:45|Brann|Braga|1-0
+10 Dec 2026|18:45|Copenhagen|Lugano|1-1
+10 Dec 2026|18:45|Iberia Tbilisi|Crvena Zvezda|0-1
+10 Dec 2026|18:45|KuPS Kuopio|CSKA Sofia|0-1
+10 Dec 2026|18:45|Freiburg|Panathinaikos|2-1
+10 Dec 2026|18:45|Getafe|Inter Escaldes|4-1
+10 Dec 2026|18:45|Trabzonspor|Jablonec|2-0
+10 Dec 2026|18:45|Lincoln Red Imps|Midtjylland|0-4
+10 Dec 2026|21:00|Aarhus|Twente|1-0
+10 Dec 2026|21:00|Sint-Truidense|Ajax|2-0
+10 Dec 2026|21:00|Hearts|Borac|1-0
+10 Dec 2026|21:00|Brighton|Monaco|2-2
+10 Dec 2026|21:00|Egnatia|Kauno Žalgiris|3-1
+10 Dec 2026|21:00|Thun|Gent|2-3
+10 Dec 2026|21:00|Hajduk Split|Nordsjælland|0-4
+10 Dec 2026|21:00|Mjällby|Pafos|0-1
