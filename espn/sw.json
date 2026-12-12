@@ -3777,21 +3777,29 @@
 "utc": "2026-12-12T14:30Z",
 "h": "Madrid CFF",
 "a": "FC Badalona",
-"st": "STATUS_SCHEDULED"
+"st": "STATUS_FULL_TIME",
+"s": [
+1,
+1
+]
 },
 {
 "id": "401882429",
 "utc": "2026-12-12T15:30Z",
 "h": "Valencia",
 "a": "Barcelona",
-"st": "STATUS_SCHEDULED"
+"st": "STATUS_FULL_TIME",
+"s": [
+1,
+2
+]
 },
 {
 "id": "401882436",
 "utc": "2026-12-12T19:30Z",
 "h": "Alavés",
 "a": "Real Madrid",
-"st": "STATUS_SCHEDULED"
+"st": "STATUS_SECOND_HALF"
 },
 {
 "id": "401882432",

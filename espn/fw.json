@@ -2149,35 +2149,51 @@
 "utc": "2026-12-12T17:00Z",
 "h": "FC Fleury 91",
 "a": "Le Havre AC",
-"st": "STATUS_SCHEDULED"
+"st": "STATUS_FULL_TIME",
+"s": [
+6,
+2
+]
 },
 {
 "id": "401885598",
 "utc": "2026-12-12T17:00Z",
 "h": "Montpellier",
 "a": "Strasbourg",
-"st": "STATUS_SCHEDULED"
+"st": "STATUS_FULL_TIME",
+"s": [
+1,
+2
+]
 },
 {
 "id": "401888024",
 "utc": "2026-12-12T17:00Z",
 "h": "Saint-Malo",
 "a": "Lens",
-"st": "STATUS_SCHEDULED"
+"st": "STATUS_FULL_TIME",
+"s": [
+1,
+1
+]
 },
 {
 "id": "401885691",
 "utc": "2026-12-12T17:00Z",
 "h": "Toulouse",
 "a": "Paris Saint-Germain",
-"st": "STATUS_SCHEDULED"
+"st": "STATUS_FULL_TIME",
+"s": [
+0,
+1
+]
 },
 {
 "id": "401885599",
 "utc": "2026-12-12T20:00Z",
 "h": "Nantes",
 "a": "OL Lyonnes",
-"st": "STATUS_SCHEDULED"
+"st": "STATUS_FIRST_HALF"
 },
 {
 "id": "401885595",
