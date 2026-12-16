@@ -3865,6 +3865,10 @@
 "utc": "2026-12-16T19:00Z",
 "h": "Tenerife",
 "a": "Alavés",
-"st": "STATUS_SCHEDULED"
+"st": "STATUS_FULL_TIME",
+"s": [
+1,
+0
+]
 }
 ]
