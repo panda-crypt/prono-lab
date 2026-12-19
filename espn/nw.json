@@ -2049,7 +2049,11 @@
 "utc": "2026-12-19T13:00Z",
 "h": "ADO Den Haag",
 "a": "PEC Zwolle",
-"st": "STATUS_SCHEDULED"
+"st": "STATUS_FULL_TIME",
+"s": [
+1,
+5
+]
 },
 {
 "id": "401882128",
