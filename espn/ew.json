@@ -2402,35 +2402,55 @@
 "utc": "2026-12-20T12:00Z",
 "h": "Charlton Athletic",
 "a": "Arsenal",
-"st": "STATUS_SCHEDULED"
+"st": "STATUS_FULL_TIME",
+"s": [
+0,
+3
+]
 },
 {
 "id": "401902839",
 "utc": "2026-12-20T12:00Z",
 "h": "Manchester City",
 "a": "Everton",
-"st": "STATUS_SCHEDULED"
+"st": "STATUS_FULL_TIME",
+"s": [
+5,
+1
+]
 },
 {
 "id": "401902840",
 "utc": "2026-12-20T14:00Z",
 "h": "Liverpool",
 "a": "Crystal Palace",
-"st": "STATUS_SCHEDULED"
+"st": "STATUS_FULL_TIME",
+"s": [
+1,
+1
+]
 },
 {
 "id": "401902838",
 "utc": "2026-12-20T14:00Z",
 "h": "West Ham United",
 "a": "Birmingham City",
-"st": "STATUS_SCHEDULED"
+"st": "STATUS_FULL_TIME",
+"s": [
+1,
+2
+]
 },
 {
 "id": "401902842",
 "utc": "2026-12-20T14:30Z",
 "h": "Manchester United",
 "a": "Tottenham Hotspur",
-"st": "STATUS_SCHEDULED"
+"st": "STATUS_FULL_TIME",
+"s": [
+0,
+1
+]
 },
 {
 "id": "401902833",

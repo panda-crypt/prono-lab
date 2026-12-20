@@ -2060,27 +2060,43 @@
 "utc": "2026-12-20T11:15Z",
 "h": "FC Twente",
 "a": "AZ Alkmaar",
-"st": "STATUS_SCHEDULED"
+"st": "STATUS_FULL_TIME",
+"s": [
+1,
+0
+]
 },
 {
 "id": "401882124",
 "utc": "2026-12-20T11:15Z",
 "h": "PSV Eindhoven",
 "a": "Feyenoord Rotterdam",
-"st": "STATUS_SCHEDULED"
+"st": "STATUS_FULL_TIME",
+"s": [
+1,
+0
+]
 },
 {
 "id": "401882126",
 "utc": "2026-12-20T15:45Z",
 "h": "Ajax Amsterdam",
 "a": "FC Utrecht",
-"st": "STATUS_SCHEDULED"
+"st": "STATUS_FULL_TIME",
+"s": [
+5,
+0
+]
 },
 {
 "id": "401882125",
 "utc": "2026-12-20T15:45Z",
 "h": "Heerenveen",
 "a": "De Graafschap",
-"st": "STATUS_SCHEDULED"
+"st": "STATUS_FULL_TIME",
+"s": [
+2,
+3
+]
 }
 ]
