@@ -3870,5 +3870,61 @@
 1,
 0
 ]
+},
+{
+"id": "401882428",
+"utc": "2027-01-10T20:00Z",
+"h": "Athletic Club",
+"a": "Deportivo",
+"st": "STATUS_SCHEDULED"
+},
+{
+"id": "401882427",
+"utc": "2027-01-10T20:00Z",
+"h": "Atlético Madrid",
+"a": "Espanyol",
+"st": "STATUS_SCHEDULED"
+},
+{
+"id": "401882426",
+"utc": "2027-01-10T20:00Z",
+"h": "Eibar",
+"a": "Barcelona",
+"st": "STATUS_SCHEDULED"
+},
+{
+"id": "401882423",
+"utc": "2027-01-10T20:00Z",
+"h": "FC Badalona",
+"a": "Alavés",
+"st": "STATUS_SCHEDULED"
+},
+{
+"id": "401882425",
+"utc": "2027-01-10T20:00Z",
+"h": "Granada",
+"a": "Tenerife",
+"st": "STATUS_SCHEDULED"
+},
+{
+"id": "401882424",
+"utc": "2027-01-10T20:00Z",
+"h": "Madrid CFF",
+"a": "Real Sociedad",
+"st": "STATUS_SCHEDULED"
+},
+{
+"id": "401882422",
+"utc": "2027-01-10T20:00Z",
+"h": "Real Madrid",
+"a": "Dux Logroño",
+"st": "STATUS_SCHEDULED"
+},
+{
+"id": "401882421",
+"utc": "2027-01-10T20:00Z",
+"h": "Sevilla",
+"a": "Valencia",
+"st": "STATUS_SCHEDULED"
 }
 ]
