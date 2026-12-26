@@ -2278,5 +2278,40 @@
 "h": "Paris Saint-Germain",
 "a": "Lens",
 "st": "STATUS_SCHEDULED"
+},
+{
+"id": "401885591",
+"utc": "2027-01-16T14:00Z",
+"h": "Strasbourg",
+"a": "Nantes",
+"st": "STATUS_SCHEDULED"
+},
+{
+"id": "401885688",
+"utc": "2027-01-16T17:00Z",
+"h": "FC Fleury 91",
+"a": "Saint-Malo",
+"st": "STATUS_SCHEDULED"
+},
+{
+"id": "401885593",
+"utc": "2027-01-16T17:00Z",
+"h": "Le Havre AC",
+"a": "Marseille",
+"st": "STATUS_SCHEDULED"
+},
+{
+"id": "401885687",
+"utc": "2027-01-16T17:00Z",
+"h": "Toulouse",
+"a": "Montpellier",
+"st": "STATUS_SCHEDULED"
+},
+{
+"id": "401885592",
+"utc": "2027-01-16T20:00Z",
+"h": "Paris FC",
+"a": "OL Lyonnes",
+"st": "STATUS_SCHEDULED"
 }
 ]
