@@ -2098,5 +2098,40 @@
 2,
 3
 ]
+},
+{
+"id": "401882123",
+"utc": "2027-01-17T11:15Z",
+"h": "AZ Alkmaar",
+"a": "Heerenveen",
+"st": "STATUS_SCHEDULED"
+},
+{
+"id": "401882120",
+"utc": "2027-01-17T15:45Z",
+"h": "De Graafschap",
+"a": "PSV Eindhoven",
+"st": "STATUS_SCHEDULED"
+},
+{
+"id": "401882122",
+"utc": "2027-01-17T15:45Z",
+"h": "FC Twente",
+"a": "ADO Den Haag",
+"st": "STATUS_SCHEDULED"
+},
+{
+"id": "401882121",
+"utc": "2027-01-17T15:45Z",
+"h": "Feyenoord Rotterdam",
+"a": "FC Utrecht",
+"st": "STATUS_SCHEDULED"
+},
+{
+"id": "401882119",
+"utc": "2027-01-17T15:45Z",
+"h": "PEC Zwolle",
+"a": "Ajax Amsterdam",
+"st": "STATUS_SCHEDULED"
 }
 ]
